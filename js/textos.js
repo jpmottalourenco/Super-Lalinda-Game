@@ -4,9 +4,9 @@
 // =====================================================================
 
 window.TEXTOS = {
-  nomeDela: "Lalilinda",
+  nomeDela: "Lalinda",
   nomeDele: "João",
-  titulo: "Super Lalilinda World",
+  titulo: "Super Lalinda World",
   subtitulo: "Edição especial de 6 meses",
   assinatura: "Feito com amor pelo João",
 
@@ -28,7 +28,7 @@ window.TEXTOS = {
       chefao: "João Fungador",
       chefaoEntrada: "Vem cá que eu quero te cheirar!",
       chefaoDerrota: "Tá bom... é que seu cheiro é bom demais!",
-      joaoFinal: "Desculpa, Lalilinda. Sou viciado em você!",
+      joaoFinal: "Desculpa, Lalinda. Sou viciado em você!",
     },
     {
       nome: "Amor Absoluto",

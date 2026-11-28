@@ -1,4 +1,4 @@
-// Super Lalilinda World — motor do jogo
+// Super Lalinda World — motor do jogo
 (() => {
   'use strict';
   const TX = window.TEXTOS, ART = window.ART, AUD = window.AUDIO, LEVELS = window.LEVELS;
@@ -230,7 +230,7 @@
     jumpQueued = false;
   }
 
-  // ------------------------------------------------------------ Lalilinda
+  // ------------------------------------------------------------ Lalinda
   const PHY = { acc: 0.28, accAir: 0.2, fric: 0.26, max: 1.9, grav: 0.32, jump: -6.3, maxFall: 6.2 };
   function makePlayer(x, y) {
     return { x, y, w: 10, h: 20, vx: 0, vy: 0, ext: 0, pull: 0, face: 1, onGround: false, coyote: 0, jumpBuf: 0, anim: 0, alive: true, prevBottom: y + 20, deadT: 0, inv: 0 };

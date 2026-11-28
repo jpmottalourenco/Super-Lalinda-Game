@@ -64,7 +64,7 @@ window.ART = (() => {
     S[name] = { r: c, l: flip(c), w: c.width, h: c.height };
   }
 
-  // ---------------- Lalilinda ----------------
+  // ---------------- Lalinda ----------------
   const LALI_HEAD = [
     '................',
     '.....kkkkkk.....',
