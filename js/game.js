@@ -27,16 +27,36 @@
   // ------------------------------------------------------------ progresso salvo
   const SAVE_KEY = 'superLalinda.v2';
   const NF = LEVELS.length; // número de fases
-  const defSave = () => ({ unlocked: 1, cats: {}, deaths: 0, cleared: Array(NF).fill(false), muted: false, dif: 1 });
+  const defSave = () => ({ unlocked: 1, cats: {}, deaths: 0, cleared: Array(NF).fill(false), vol: 1, dif: 1 });
   let save = defSave();
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (s) save = Object.assign(defSave(), s);
+    // quem tinha salvo "som desligado" na versão antiga continua no mudo
+    if (s && s.vol === undefined && s.muted) save.vol = 0;
+    delete save.muted;
     // garante uma posição por fase (caso o número de fases mude)
     save.cleared = Array.from({ length: NF }, (_, i) => !!(save.cleared || [])[i]);
   } catch (e) { /* sem armazenamento: segue sem salvar */ }
   const writeSave = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ok */ } };
-  AUD.setMuted(save.muted);
+  // volume em 5 níveis: mudo, 25%, 50%, 75% e 100%
+  const VOLS = [0, 0.25, 0.5, 0.75, 1];
+  const volIdx = () => VOLS.reduce((best, v, i) => (Math.abs(v - save.vol) < Math.abs(VOLS[best] - save.vol) ? i : best), VOLS.length - 1);
+  AUD.setVolume(save.vol);
+  function volBarHTML() {
+    const n = volIdx();
+    return [1, 2, 3, 4].map((k) => `<i class="${k <= n ? 'on' : ''}" style="height:${6 + k * 4}px"></i>`).join('');
+  }
+  const volLabel = () => (save.vol === 0 ? 'MUDO' : Math.round(save.vol * 100) + '%');
+  function volHTML() {
+    return `<div class="vol" role="group" aria-label="Volume do som">
+      <span class="vol-rot">SOM</span>
+      <button class="btn sec vol-btn" data-act="vol" data-arg="-1" aria-label="Abaixar o som">-</button>
+      <span class="vol-barra">${volBarHTML()}</span>
+      <button class="btn sec vol-btn" data-act="vol" data-arg="1" aria-label="Aumentar o som">+</button>
+      <span class="vol-num">${volLabel()}</span>
+    </div>`;
+  }
 
   // ------------------------------------------------------------ dificuldade
   // vel = velocidade dos inimigos · tiro = frequência de ataques · hit = quanto a "caixa" dos inimigos encolhe
@@ -1408,7 +1428,7 @@
         <p class="dif-desc">${esc(D().desc)}</p>
         <div class="linha">
           <button class="btn sec" data-act="fases">ESCOLHER FASE</button>
-          <button class="btn sec" data-act="som">SOM: ${save.muted ? 'DESLIGADO' : 'LIGADO'}</button>
+          ${volHTML()}
         </div>
         <p class="miudo" style="margin-top:1.2em">${isTouch ? 'Use os botões na tela para andar e pular' : 'Setas ou A/D andam · Espaço pula · Esc pausa'}</p>
       </div>`, false);
@@ -1509,7 +1529,7 @@
           <button class="btn primary" data-act="continuar">CONTINUAR</button>
           <button class="btn sec" data-act="reiniciar">RECOMEÇAR A FASE</button>
           <button class="btn sec" data-act="difciclo">DIFICULDADE: ${esc(UP(D().nome))}</button>
-          <button class="btn sec" data-act="som">SOM: ${save.muted ? 'DESLIGADO' : 'LIGADO'}</button>
+          ${volHTML()}
           <button class="btn sec" data-act="titulo">MENU INICIAL</button>
         </div>
       </div>`);
@@ -1593,12 +1613,16 @@
       case 'jogar': goFullscreen(); startLevel(nextLevelIndex()); break;
       case 'fases': showSelect(); break;
       case 'fase': goFullscreen(); startLevel(+arg); break;
-      case 'som':
-        save.muted = !save.muted;
-        AUD.setMuted(save.muted);
+      case 'vol': {
+        const i = Math.max(0, Math.min(VOLS.length - 1, volIdx() + (+arg)));
+        save.vol = VOLS[i];
+        AUD.setVolume(save.vol);
         writeSave();
-        ov.querySelectorAll('[data-act=som]').forEach((b) => (b.textContent = 'SOM: ' + (save.muted ? 'DESLIGADO' : 'LIGADO')));
+        ov.querySelectorAll('.vol-barra').forEach((el) => (el.innerHTML = volBarHTML()));
+        ov.querySelectorAll('.vol-num').forEach((el) => (el.textContent = volLabel()));
+        AUD.sfx('item'); // amostra do novo volume
         break;
+      }
       case 'titulo': AUD.resume(); showTitle(); break;
       case 'comecar': mode = 'play'; hideOverlay(); jumpQueued = false; break;
       case 'respawn': respawn(); break;
@@ -1622,7 +1646,7 @@
       case 'zerar': showConfirmReset(arg); break;
       case 'zerarNao': if (arg === 'final') showEnding(); else showSelect(); break;
       case 'zerarSim':
-        save = Object.assign(defSave(), { dif: save.dif, muted: save.muted });
+        save = Object.assign(defSave(), { dif: save.dif, vol: save.vol });
         writeSave();
         showTitle('Progresso apagado! Agora é só escolher a dificuldade e jogar.');
         break;

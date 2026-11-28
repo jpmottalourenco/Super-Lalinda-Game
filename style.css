@@ -83,6 +83,15 @@ p, .txt { font-family: 'VT323', monospace; font-size: clamp(18px, 4.4vmin, 30px)
 }
 .btn.dif.sel { background: #e8435a; box-shadow: 0 4px 0 #a3203a, 0 4px 0 3px #1b1214; }
 .dif-desc { margin: .35em 0 0; font-size: clamp(16px, 3.6vmin, 24px); color: #fff; text-shadow: 2px 2px 0 #1b1214; min-height: 1.2em; }
+/* controle de volume */
+.vol { display: inline-flex; align-items: center; gap: clamp(6px, 1.4vmin, 10px); }
+.vol-rot, .vol-num { font-size: clamp(8px, 1.9vmin, 12px); text-shadow: 2px 2px 0 #1b1214; }
+.vol-rot { color: #ff8fb1; }
+.vol-num { min-width: 4.2em; text-align: left; }
+.btn.vol-btn { min-width: 0; width: 2.4em; padding: clamp(6px, 1.4vmin, 10px) 0; font-size: clamp(12px, 2.8vmin, 18px); line-height: 1; }
+.vol-barra { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+.vol-barra i { display: block; width: 8px; border: 2px solid #fff; background: transparent; opacity: .45; }
+.vol-barra i.on { background: #38b85c; opacity: 1; }
 .aviso { color: #b6f04a; text-shadow: 2px 2px 0 #1b1214; margin: .4em 0 0; }
 .titulo-tela .linha { margin-top: clamp(8px, 1.8vmin, 14px); }
 

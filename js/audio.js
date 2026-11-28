@@ -2,6 +2,8 @@
 window.AUDIO = (() => {
   let ctx = null, master = null, musicBus = null, sfxBus = null, noiseBuf = null, pulse25 = null, pulse12 = null;
   let muted = false;
+  let volume = 1; // 0 = mudo, 1 = volume máximo
+  const MAX_GAIN = 0.55;
   let cur = null;
   let wanted = null; // música pedida antes do áudio ser liberado
 
@@ -196,7 +198,7 @@ window.AUDIO = (() => {
     if (!AC) return;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = muted ? 0 : 0.55;
+    master.gain.value = MAX_GAIN * volume;
     master.connect(ctx.destination);
     musicBus = ctx.createGain();
     musicBus.gain.value = 0.9;
@@ -405,12 +407,14 @@ window.AUDIO = (() => {
     try { S[name](); } catch (e) { /* som nunca pode travar o jogo */ }
   }
 
-  function setMuted(m) {
-    muted = !!m;
-    if (master) master.gain.setTargetAtTime(muted ? 0 : 0.55, ctx.currentTime, 0.03);
+  function setVolume(v) {
+    volume = Math.max(0, Math.min(1, +v || 0));
+    muted = volume === 0;
+    if (master) master.gain.setTargetAtTime(MAX_GAIN * volume, ctx.currentTime, 0.03);
   }
+  function setMuted(m) { setVolume(m ? 0 : 1); }
   function suspend() { if (ctx && ctx.state === 'running') ctx.suspend(); }
   function resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
 
-  return { unlock, play, stop, sfx, setMuted, isMuted: () => muted, current, suspend, resume };
+  return { unlock, play, stop, sfx, setMuted, setVolume, isMuted: () => muted, current, suspend, resume };
 })();
