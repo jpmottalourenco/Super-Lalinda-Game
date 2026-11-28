@@ -33,7 +33,7 @@ window.TEXTOS = {
         "O João é viciado no seu cheiro. Ele te ama tanto que quer te cheirar infinitamente, e mandou um exército de narizes atrás de você.",
       objetivo: "Fuja dos narizes! Dá pra pular na cabeça deles.",
       memoria:
-        "Primeira vez que fomos na cachu juntos, né, linda? Me diverti muito e amei esse cheirinho, como amo todos que dou em você.",
+        "Primeira vez que fomos na cachu juntos. Me diverti muito e amei esse cheirinho, como amo todos que dou em você.",
       chefao: "João Fungador",
       chefaoEntrada: "Vem cá que eu quero te cheirar!",
       chefaoDerrota: "Tá bom... é que seu cheiro é bom demais!",
@@ -44,7 +44,7 @@ window.TEXTOS = {
       intro:
         "Tem tanto amor no ar que dá pra morrer disso. Corações quicando, cupidos atirando flechas... é o amor absoluto.",
       objetivo: "Desvie dos corações, das flechas e dos cupidos para não morrer de amor.",
-      memoria: "A noite em que a gente decidiu se amar até o infinito... meio que te amo.",
+      memoria: "A noite em que a gente decidiu se amar até o infinito.",
       chefao: "Cupido Supremo",
       chefaoEntrada: "Ninguém escapa do amor absoluto!",
       chefaoDerrota: "Tá bom, vocês já se amam o suficiente...",
