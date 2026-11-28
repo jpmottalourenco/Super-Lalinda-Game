@@ -348,8 +348,61 @@ window.ART = (() => {
   // ---------------- coletáveis ----------------
   add('flor', ['..pp.pp..', '.pPPpPPp.', '.ppyyypp.', 'ppyyYyypp', '.ppyyypp.', '.pPPpPPp.', '..pp.pp..', '....g....', '...gg.g..', '....g....'], LO);
   add('carta', ['zzzzzzzzzz', 'zwzwwwwzwz', 'zwwzwwzwwz', 'zwwwrrwwwz', 'zwwrrrrwwz', 'zwwwrrwwwz', 'zwwwwwwwwz', 'zzzzzzzzzz'], LO);
-  add('gota', ['...tt...', '...tt...', '..tttt..', '.twtttt.', 'twtttttT', 'twtttttT', 'tttttttT', '.tttttT.', '..TTTT..'], LO);
-  add('lanche', ['nnnnnnnnnn', 'NnnnnnnnnN', '.yyyyyyyy.', '.yrryyrry.', '..yrryyy..', '..yyyyry..', '...yyrr...', '...yyy....', '....yy....', '....y.....'], LO);
+  // carrapato (item da cachoeira): cabecinha, corpo oval e 8 perninhas
+  add('carrapato', ['....RR....', '...RRRR...', 'N.nnnnnn.N', '.NnwnnwnN.', 'N.nnnnnn.N', '.NnnnnnnN.', 'N.nnnnnn.N', '..nnnnnn..', '...nnnn...'], LO);
+  // cookie com gotas de chocolate (item da fase 5)
+  add('cookie', ['...AAAA...', '.AaaaaaaA.', 'AaaNaaaaaA', 'AaaaaaNaaA', 'AaNaaaaaaA', 'AaaaaNaaaA', 'AaaaaaaaNA', '.AaNaaaaA.', '...AAAA...'], { ...LO, pal: { N: '#4a2a14' } });
+  // croissant (item do brunch)
+  add('croissant', ['...YYYYYY...', '.YyyWyyWyyY.', 'YyyWyyWyyWyY', 'YyWyyWyyWyyY', '.YyyyyyyyyY.', '..YY....YY..'], { ...LO, pal: { Y: '#c47a2c', y: '#e9a94a', W: '#f7d27a' } });
+
+  // ---------------- brunch: despertador, travesseiro e a Soneca Suprema ----------------
+  const DESP_TOP = [
+    '.yy......yy.',
+    'yyyy.kk.yyyy',
+    '.y.rrrrrr.y.',
+    '..rwwwwwwr..',
+    '.rwwwkwwwwr.',
+    '.rwkwkwwkwr.',
+    '.rwwwwwwwwr.',
+    '.rwwwmmwwwr.',
+    '..rwwwwwwr..',
+    '...rrrrrr...',
+  ];
+  add('despertador1', [...DESP_TOP, '...k....k...', '..kk....kk..'], LO);
+  add('despertador2', [...DESP_TOP, '....k..k....', '...kk..kk...'], LO);
+  add('travesseiro', [
+    '..WWWWWWWWWW..',
+    '.WqqqqqqqqqqW.',
+    'WqqqqqqqqqqqqW',
+    'WqqkkqqqqkkqqW',
+    'WqqqqqqqqqqqqW',
+    'WqqqqqppqqqqqW',
+    'WqqqqqqqqqqqqW',
+    '.WqqqqqqqqqqW.',
+    '..WWWWWWWWWW..',
+  ], LO);
+  const SON_TOP = [
+    '.yy..........yy.',
+    'yyyy...kk...yyyy',
+    '.yy.rrrrrrrr.yy.',
+    '..rrwwwwwwwwrr..',
+    '.rrwwwwkkwwwwrr.',
+    '.rwwwwwkkwwwwwr.',
+    'rwwwwwwkkwwwwwwr',
+  ];
+  const SON_BOT = [
+    'rwwwwwwwwwwwwwwr',
+    '.rwwwwwwwwwwwwr.',
+    '.rrwwwwwwwwwwrr.',
+    '..rrrrrrrrrrrr..',
+    '...rrrrrrrrrr...',
+    '...k........k...',
+    '..kk........kk..',
+    '.kkk........kkk.',
+  ];
+  add('soneca', [...SON_TOP, 'rwwkkwwkkwwkkwwr', 'rwwkkwwwwwwkkwwr', 'rwwwwwmmmmwwwwwr', ...SON_BOT], LO);
+  add('sonecaDorme', [...SON_TOP, 'rwwwwwwkkwwwwwwr', 'rwkkkwwwwwwkkkwr', 'rwwwwwwmmwwwwwwr', ...SON_BOT], LO);
+  add('sonecaToca', [...SON_TOP, 'rwkkkwwkkwwkkkwr', 'rwkkkwwwwwwkkkwr', 'rwwwwkkkkkkwwwwr', ...SON_BOT], LO);
 
   // ---------------- O Bolado Gigante ----------------
   const BOL_TOP = [
@@ -519,6 +572,31 @@ window.ART = (() => {
         }
         for (let k = 0; k < 4; k++) P((k * 4 + f * 2) % 16, 8 + ((k * 5) % 6), '#5fe0d2');
       }));
+    } else if (theme === 5) {
+      // brunch: pedrisco laranja (como o chão da foto), mesa de azulejo branco e cadeira de ferro preto
+      const gravel = (P, R, y0, base) => {
+        R(0, y0, 16, 16 - y0, base);
+        speckle(P, rnd, y0, 16, ['#d98a52', '#8e4a26', '#e8a06a', '#6e3a1e', '#c4703a'], 40);
+      };
+      T.fill = tile((P, R) => gravel(P, R, 0, '#9a522c'));
+      T.top = tile((P, R) => {
+        gravel(P, R, 0, '#b8663a');
+        R(0, 0, 16, 1, '#e3955c');
+        for (let i = 0; i < 16; i += 3) P(i, 1, '#f0b07a');
+        R(0, 6, 16, 10, '#a95c32');
+        speckle(P, rnd, 6, 16, ['#d98a52', '#7a3e1e', '#c4703a'], 20);
+      });
+      T.block = tile((P, R) => {
+        R(0, 0, 16, 16, '#f4f6f8');
+        R(0, 7, 16, 1, '#c9ced6'); R(7, 0, 1, 16, '#c9ced6');
+        R(0, 0, 16, 1, '#2a2a30'); R(0, 15, 16, 1, '#2a2a30'); R(0, 0, 1, 16, '#2a2a30'); R(15, 0, 1, 16, '#2a2a30');
+        P(3, 3, '#ffffff'); P(11, 10, '#ffffff'); P(2, 11, '#e4e8ee');
+      });
+      T.oneway = tile((P, R) => {
+        R(0, 0, 16, 4, '#2a2a30'); R(0, 0, 16, 1, '#55555f');
+        for (let i = 1; i < 16; i += 2) P(i, 2, '#55555f');
+        R(0, 4, 16, 1, '#111116');
+      });
     } else {
       const dark = (P, R, y0) => {
         R(0, y0, 16, 16 - y0, '#3a2418');
@@ -685,6 +763,48 @@ window.ART = (() => {
       })) });
       B.waterfall = { lx: 250, w: 18, top: 120, f: 0.32 };
       B.particle = 'brilho';
+    } else if (theme === 5) {
+      // brunch: manhã de sol num café com jardim
+      B.sky = ['#8fd0f5', '#c9ecff', '#fff1d6'];
+      L.push({ f: 0.08, c: layer(VH, (x, wrap) => wrap((x) => {
+        const r2 = rng(61);
+        for (let i = 0; i < 9; i++) {
+          const cx = i * 58 + r2() * 20;
+          x.fillStyle = '#5a3a22'; x.fillRect(cx - 3, 40, 6, VH);
+          for (let k = 0; k < 4; k++) circle(x, cx + (r2() - 0.5) * 50, 18 + r2() * 30, 22 + r2() * 10, k % 2 ? '#3f7a3a' : '#4f8f42');
+        }
+        x.fillStyle = '#3f7a3a'; x.fillRect(0, 0, LW, 14);
+        for (let i = 0; i < 40; i++) circle(x, r2() * LW, 10 + r2() * 50, 3 + r2() * 4, 'rgba(255,240,170,0.35)');
+      })) });
+      L.push({ f: 0.3, c: layer(VH, (x, wrap) => wrap((x) => {
+        // fachada do café
+        const fx = 60;
+        x.fillStyle = '#f3e3c8'; x.fillRect(fx, 74, 170, 120);
+        x.fillStyle = '#e2cfae'; x.fillRect(fx, 74, 170, 4);
+        x.fillStyle = '#3a2a20'; x.fillRect(fx + 14, 116, 60, 50); x.fillRect(fx + 100, 112, 32, 82);
+        x.fillStyle = 'rgba(255,214,140,0.55)'; x.fillRect(fx + 16, 118, 56, 46);
+        x.fillStyle = '#3a2a20'; x.fillRect(fx + 43, 116, 2, 50); x.fillRect(fx + 14, 140, 60, 2);
+        x.fillStyle = '#c9a26a'; x.fillRect(fx + 126, 150, 3, 3);
+        for (let i = 0; i < 17; i++) { x.fillStyle = i % 2 ? '#f4f6f8' : '#2f9e55'; x.fillRect(fx - 4 + i * 10.5, 96, 11, 12); circle(x, fx + 1 + i * 10.5, 108, 5, i % 2 ? '#f4f6f8' : '#2f9e55'); }
+        x.fillStyle = '#2a2a30'; x.fillRect(fx + 40, 80, 90, 14);
+        x.font = '8px "Press Start 2P", monospace'; x.textBaseline = 'top';
+        x.fillStyle = '#ffd34d'; x.fillText('BRUNCH', fx + 61, 83);
+        // vasos com plantas
+        for (const px of [fx - 20, fx + 186, 330, 460]) {
+          x.fillStyle = '#b8663a'; x.fillRect(px, 168, 14, 12); x.fillStyle = '#8e4a26'; x.fillRect(px, 168, 14, 2);
+          circle(x, px + 7, 160, 10, '#3f8f3a'); circle(x, px + 2, 156, 6, '#56a84a'); circle(x, px + 12, 154, 5, '#2f7a33');
+        }
+        // mesas de azulejo e cadeiras de ferro
+        for (const tx of [280, 400]) {
+          x.fillStyle = '#2a2a30'; x.fillRect(tx, 150, 40, 3); x.fillRect(tx + 3, 153, 2, 30); x.fillRect(tx + 35, 153, 2, 30);
+          x.fillStyle = '#f4f6f8'; x.fillRect(tx + 1, 147, 38, 3);
+          x.fillStyle = '#2a2a30'; x.fillRect(tx - 14, 140, 2, 43); x.fillRect(tx - 14, 160, 12, 2); x.fillRect(tx - 4, 160, 2, 23);
+          x.fillRect(tx + 52, 140, 2, 43); x.fillRect(tx + 42, 160, 12, 2); x.fillRect(tx + 42, 160, 2, 23);
+          x.fillStyle = '#f4f6f8'; x.fillRect(tx + 8, 143, 5, 4); x.fillStyle = '#c4703a'; x.fillRect(tx + 9, 143, 3, 1);
+        }
+        x.fillStyle = '#c4703a'; x.fillRect(0, 183, LW, VH);
+      })) });
+      B.particle = 'folhinha';
     } else {
       B.sky = ['#24150c', '#3c2416', '#5a3a22'];
       L.push({ f: 0.12, c: layer(VH, (x, wrap) => wrap((x) => {
@@ -872,5 +992,57 @@ window.ART = (() => {
     return c.toDataURL();
   }
 
-  return { S, makeTiles, makeBackground, drawBackground, drawTongue, drawSmoke, drawCheckpoint, drawStars, drawBubble, textOutline, iconURL, circle };
+  // balão de reclamação (inimigo do brunch). x,y = canto superior esquerdo; largura = 8 por letra + 6
+  function drawComplaint(ctx, x, y, text, t) {
+    const w = text.length * 8 + 6, h = 13;
+    x = Math.round(x); y = Math.round(y);
+    ctx.fillStyle = '#1b1214';
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillRect(x + 2, y + h + 1, 4, 2);
+    ctx.fillStyle = '#fffaf0';
+    ctx.fillRect(x, y, w, h);
+    ctx.fillRect(x + 3, y + h, 2, 2);
+    ctx.font = '8px "Press Start 2P", monospace';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = (t >> 4) % 2 ? '#c0304a' : '#a3203a';
+    ctx.fillText(text, x + 3, y + 3);
+  }
+  // onda sonora do despertador gigante, correndo pelo chão
+  function drawWave(ctx, x, y, dir, t) {
+    x = Math.round(x); y = Math.round(y);
+    for (let k = 0; k < 3; k++) {
+      ctx.fillStyle = k === 0 ? '#ffd34d' : k === 1 ? '#ffe98a' : '#fff6c0';
+      const hh = 10 - k * 2;
+      ctx.fillRect(x - dir * k * 3, y + (10 - hh), 2, hh);
+      ctx.fillRect(x - dir * k * 3 + dir, y + (10 - hh) - 1, 1, 1);
+    }
+  }
+  // mesa de brunch que aparece no fim da fase do brunch (cx = centro, gy = chão)
+  function drawMesaBrunch(ctx, cx, gy) {
+    cx = Math.round(cx);
+    ctx.fillStyle = '#2a2a30';
+    ctx.fillRect(cx - 23, gy - 19, 46, 3);
+    ctx.fillRect(cx - 20, gy - 16, 2, 16);
+    ctx.fillRect(cx + 18, gy - 16, 2, 16);
+    ctx.fillStyle = '#f4f6f8';
+    ctx.fillRect(cx - 22, gy - 22, 44, 3);
+    ctx.fillStyle = '#c9ced6';
+    for (let i = -16; i < 22; i += 8) ctx.fillRect(cx + i, gy - 22, 1, 3);
+    // café com arte no leite
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 18, gy - 28, 6, 6); ctx.fillRect(cx - 12, gy - 27, 2, 3);
+    ctx.fillStyle = '#c08a5a'; ctx.fillRect(cx - 17, gy - 28, 4, 1);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(cx - 16, gy - 31, 1, 2); ctx.fillRect(cx - 15, gy - 33, 1, 2);
+    // prato com torrada de abacate
+    ctx.fillStyle = '#d8dce8'; ctx.fillRect(cx - 7, gy - 24, 14, 2);
+    ctx.fillStyle = '#9a6232'; ctx.fillRect(cx - 5, gy - 27, 10, 3);
+    ctx.fillStyle = '#7cc04a'; ctx.fillRect(cx - 4, gy - 28, 8, 2);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 2, gy - 28, 1, 1); ctx.fillRect(cx + 2, gy - 28, 1, 1);
+    // croissant e suco
+    ctx.drawImage(S.croissant.r, cx + 7, gy - 30);
+    ctx.fillStyle = '#ff9a2c'; ctx.fillRect(cx + 19, gy - 29, 3, 7);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(cx + 19, gy - 29, 3, 1);
+  }
+
+  return { S, makeTiles, makeBackground, drawBackground, drawTongue, drawSmoke, drawCheckpoint, drawStars, drawBubble, textOutline, iconURL, circle, drawComplaint, drawWave, drawMesaBrunch };
 })();

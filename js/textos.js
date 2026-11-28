@@ -51,6 +51,18 @@ window.TEXTOS = {
       joaoFinal: "Te amo absurdamente, sabia?",
     },
     {
+      nome: "Bora pro Brunch",
+      intro:
+        "O João não gosta de brunch, mas você ama! Desvie das reclamações e das enrolações dele para vocês finalmente irem tomar um brunch.",
+      objetivo: "Fuja das reclamações, dos despertadores e dos travesseiros. Dá pra pular em todos eles.",
+      memoria:
+        "Sol, cafezinho e torrada boa. O João reclamou no caminho, mas olha o sorriso dele aí.",
+      chefao: "Soneca Suprema",
+      chefaoEntrada: "Só mais 5 minutinhos...",
+      chefaoDerrota: "TRIIIM! Tá bom, pode ir pro brunch!",
+      joaoFinal: "Com você, eu amo tomar brunch!",
+    },
+    {
       nome: "Lambidinha",
       intro:
         "A cachoeira está cheia de línguas e bocas querendo te dar uma lambidinha.",
@@ -91,6 +103,10 @@ window.TEXTOS = {
     coracao: ["Você morreu de amor. De novo.", "Overdose de amor.", "Coração demais pra um coração só."],
     flecha: ["Flechada no coração. Não tem cura.", "O cupido acertou em cheio."],
     cupido: ["Atropelada por um cupido.", "O Cupido Supremo não erra."],
+    reclamacao: ["Levou uma reclamação na cara: \"brunch de novo?\"", "Reclamação recebida com sucesso."],
+    soneca: ["O despertador tocou e você apertou a soneca.", "Só mais 5 minutinhos... e perdeu o brunch."],
+    travesseiro: ["Travesseirada! O João quer ficar na cama.", "Afundou no travesseiro. A enrolação venceu."],
+    sonecaChefe: ["A Soneca Suprema te fez dormir de novo.", "Perdeu a hora do brunch. Tenta de novo!"],
     lingua: ["Lambidinha certeira. Tá toda babada.", "Levou uma lambida. Eca... ou não?"],
     boca: ["Uma boca te pegou. Beijo roubado.", "Beijada à força pela cachoeira."],
     bocao: ["O Bocão te engoliu. Que beijão.", "Lambida nível chefão."],

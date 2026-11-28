@@ -25,12 +25,15 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ------------------------------------------------------------ progresso salvo
-  const SAVE_KEY = 'superLalilinda.v1';
-  const defSave = () => ({ unlocked: 1, cats: {}, deaths: 0, cleared: [false, false, false, false], muted: false, dif: 1 });
+  const SAVE_KEY = 'superLalinda.v2';
+  const NF = LEVELS.length; // número de fases
+  const defSave = () => ({ unlocked: 1, cats: {}, deaths: 0, cleared: Array(NF).fill(false), muted: false, dif: 1 });
   let save = defSave();
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (s) save = Object.assign(defSave(), s);
+    // garante uma posição por fase (caso o número de fases mude)
+    save.cleared = Array.from({ length: NF }, (_, i) => !!(save.cleared || [])[i]);
   } catch (e) { /* sem armazenamento: segue sem salvar */ }
   const writeSave = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ok */ } };
   AUD.setMuted(save.muted);
@@ -315,8 +318,18 @@
       case 'f': return Object.assign(e, { kind: 'spawner', stomp: false, x: gx, y: gy, w: 0, h: 0, tm: ((gx / TILE) * 13) % 60 });
       case 'x': return Object.assign(e, { kind: 'walker', x: gx, y: gy + 10, w: 20, h: 6, speed: 0.8, spr: ['baseado1', 'baseado2'], death: 'baseado', ledge: false, squash: 'baseadoAmassado' });
       case 's': return Object.assign(e, { kind: 'smoke', stomp: false, x: gx, y: gy, x0: gx + 8, y0: gy + 8, w: 16, h: 10, ph: gx % 100, death: 'fumaca' });
+      case 'r': return Object.assign(makeComplaint(gx + 8, gy + 8, 0, gx), { active: false });
+      case 'd': return Object.assign(e, { kind: 'walker', x: gx + 2, y: gy + 3, w: 12, h: 12, speed: 0.55, spr: ['despertador1', 'despertador2'], death: 'soneca', ledge: true });
+      case 'v': return Object.assign(e, { kind: 'hopper', x: gx + 1, y: gy + 6, w: 14, h: 9, speed: 0.45, jv: -3.8, wait: 30, waitMax: 60, spr: ['travesseiro'], death: 'travesseiro', ledge: true, puffy: true });
     }
     return Object.assign(e, { kind: 'none', alive: false });
+  }
+  // balão de reclamação: parado (vx = 0) flutua indo e voltando; com vx, voa em linha reta (atirado pelo chefão)
+  const RECLAMACOES = ['AFF!', 'CARO', 'FILA', 'SONO', 'NAO!', 'MEH'];
+  function makeComplaint(cx, cy, vx, seed) {
+    const text = RECLAMACOES[Math.abs(Math.round(seed / 16)) % RECLAMACOES.length];
+    const w = text.length * 8 + 6, h = 13;
+    return { kind: 'bubble', t: 'r', active: true, alive: true, stomp: true, text, x: cx - w / 2, y: cy - h / 2, x0: cx, y0: cy, w, h, vx, tm: 0, ph: seed % 100, life: 420, death: 'reclamacao', anim: 0 };
   }
   const makeLeaf = (x, y) => ({ kind: 'leaf', active: true, alive: true, stomp: false, x, y, x0: x, w: 9, h: 9, vy: rnd(0.55, 0.8), tm: rnd(0, 100), death: 'folha', anim: 0 });
   function shootArrow(lv, x, y, tx, ty, sp) {
@@ -425,6 +438,22 @@
           if (e.y > 0 && (isSolid(t) || e.y > VH)) { e.alive = false; burst(lv, e.x + 4, e.y + 6, ['#38b85c', '#1f7a3c'], 4, 0.8); }
           break;
         }
+        case 'bubble': {
+          e.tm += dif.vel;
+          if (e.vx) {
+            e.x0 += e.vx;
+            if (--e.life <= 0 || isSolid(tileAt(lv, Math.floor(e.x0 / TILE), Math.floor(e.y0 / TILE)))) { e.alive = false; puff(lv, e.x0, e.y0); }
+          }
+          const cx = e.vx ? e.x0 : e.x0 + Math.sin((e.tm + e.ph) * 0.015) * 44;
+          e.x = cx - e.w / 2;
+          e.y = e.y0 + Math.sin(e.tm * 0.05) * (e.vx ? 2 : 4) - e.h / 2;
+          break;
+        }
+        case 'wave': {
+          e.x += e.vx;
+          if (--e.life <= 0 || isSolid(tileAt(lv, Math.floor((e.x + (e.vx > 0 ? e.w : 0)) / TILE), Math.floor((e.y + 4) / TILE)))) e.alive = false;
+          break;
+        }
         case 'smoke': {
           e.tm += dif.vel;
           if (e.vx) { e.x0 += e.vx; if (--e.life <= 0) e.alive = false; e.x = e.x0 - 8; }
@@ -471,6 +500,8 @@
     const cx = e.x + e.w / 2, by = e.y + e.h;
     if (e.pop) for (let i = 0; i < 6; i++) addPart(lv, { kind: 'spr', name: 'miniCoracao', x: cx, y: by - 6, vx: rnd(-1.5, 1.5), vy: rnd(-2.5, -0.5), g: 0.12, life: 40 });
     else if (e.kind === 'flyer') burst(lv, cx, e.y + 6, ['#ffffff', '#ffd0de', '#ffd34d'], 12, 1.8);
+    else if (e.kind === 'bubble') { burst(lv, cx, e.y + 6, ['#ffffff', '#fffaf0', '#c0304a'], 12, 1.6); floatText(lv, cx, e.y - 4, 'POP!', '#ffffff'); }
+    else if (e.puffy) { puff(lv, cx, e.y + 4); burst(lv, cx, e.y + 4, ['#ffffff', '#e9edf5'], 8, 1.2); }
     else addPart(lv, { kind: 'spr', name: e.squash || e.spr[0], x: cx, y: by, sy: e.squash ? 1 : 0.45, life: 26, bottom: true, flip: e.dir < 0 });
   }
 
@@ -549,7 +580,7 @@
       lv.bossReached = true;
       for (let r = 0; r < 12; r++) lv.map[r][lv.arenaCol] = 'W';
       lv.enemies = lv.enemies.filter((e) => e.x > lv.arenaCol * TILE);
-      lv.boss = [boss1, boss2, boss3, boss4][lv.idx](lv);
+      lv.boss = BOSSES[lv.def.boss](lv);
       lv.banner = { top: 'CHEFAO', text: UP(TX.fases[lv.idx].chefao), t: 0 };
       lv.shake = 6;
       AUD.play('chefao');
@@ -594,7 +625,7 @@
   function boss1(lv) {
     const sp = lv.bossSpawn;
     const b = { x: sp.x - 13, y: GROUND - 46, w: 26, h: 46, vx: 0, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 120, face: -1, anim: 0, death: 'joao', onG: true };
-    say(lv, b, TX.fases[0].chefaoEntrada, 120);
+    say(lv, b, TX.fases[lv.idx].chefaoEntrada, 120);
     b.update = () => {
       const p = lv.player, pcx = p.x + p.w / 2, bcx = b.x + b.w / 2, rage = b.maxHp - b.hp, C = D().chefeVel, Jn = D().janela;
       b.anim++;
@@ -647,7 +678,7 @@
   function boss2(lv) {
     const { aL, aR } = arenaBounds(lv);
     const b = { x: (aL + aR) / 2 - 12, y: -40, w: 24, h: 22, vx: 1, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 120, face: -1, anim: 0, baseY: 34, shots: 0, shootT: 60, death: 'cupido' };
-    say(lv, b, TX.fases[1].chefaoEntrada, 120);
+    say(lv, b, TX.fases[lv.idx].chefaoEntrada, 120);
     b.update = () => {
       const p = lv.player, pcx = p.x + p.w / 2, bcx = b.x + b.w / 2, rage = b.maxHp - b.hp, C = D().chefeVel, Jn = D().janela;
       b.anim++;
@@ -709,7 +740,7 @@
     const bankL = a0 + 4 * TILE + 8, bankR = a0 + 21 * TILE + 8;
     const b = { x: poolC - 20, y: GROUND + 6, w: 40, h: 26, vx: 0, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 130, face: -1, anim: 0, tongue: 0, death: 'bocao' };
     splash(lv, poolC, GROUND);
-    say(lv, b, TX.fases[2].chefaoEntrada, 120);
+    say(lv, b, TX.fases[lv.idx].chefaoEntrada, 120);
     const goBack = () => { b.st = 'back'; b.vy = -6; b.vx = (poolC - b.w / 2 - b.x) / 48; b.tongue = 0; };
     b.update = () => {
       const p = lv.player, pcx = p.x + p.w / 2, bcx = b.x + b.w / 2, rage = b.maxHp - b.hp, C = D().chefeVel, Jn = D().janela;
@@ -817,7 +848,7 @@
     const { aL, aR } = arenaBounds(lv);
     const sp = lv.bossSpawn;
     const b = { x: sp.x - 11, y: GROUND - 50, w: 22, h: 50, vx: 0, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 120, face: -1, anim: 0, hops: 0, air: false, death: 'bolado', onG: true };
-    say(lv, b, TX.fases[3].chefaoEntrada, 120);
+    say(lv, b, TX.fases[lv.idx].chefaoEntrada, 120);
     b.update = () => {
       const p = lv.player, pcx = p.x + p.w / 2, bcx = b.x + b.w / 2, rage = b.maxHp - b.hp, C = D().chefeVel, Jn = D().janela;
       b.anim++;
@@ -873,6 +904,67 @@
     return b;
   }
 
+  // 3. Soneca Suprema (fase do brunch): despertador gigante que só quer "mais 5 minutinhos"
+  function bossSoneca(lv) {
+    const sp = lv.bossSpawn;
+    const b = { x: sp.x - 14, y: GROUND - 34, w: 28, h: 34, vx: 0, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 120, face: -1, anim: 0, cycle: 0, death: 'sonecaChefe', onG: true };
+    say(lv, b, TX.fases[lv.idx].chefaoEntrada, 120);
+    b.update = () => {
+      const p = lv.player, pcx = p.x + p.w / 2, bcx = b.x + b.w / 2, rage = b.maxHp - b.hp, C = D().chefeVel, Jn = D().janela;
+      b.anim++;
+      if (b.inv > 0) b.inv--;
+      if (b.st === 'intro') { b.face = sgn(pcx - bcx); if (--b.tm <= 0) { b.st = 'walk'; b.tm = 100; } }
+      else if (b.st === 'walk') {
+        b.face = sgn(pcx - bcx);
+        b.vx = b.face * (0.7 + rage * 0.3) * C;
+        if (b.onG && b.anim % 36 === 0) b.vy = -3;
+        if (--b.tm <= 0) { b.vx = 0; b.st = b.cycle++ % 2 === 0 ? 'ring' : 'complain'; b.tm = 80; }
+      } else if (b.st === 'ring') {
+        b.vx = 0;
+        if (b.tm === 50) {
+          AUD.sfx('ring');
+          lv.shake = 8;
+          for (const d of [-1, 1]) lv.enemies.push({ kind: 'wave', active: true, alive: true, stomp: false, x: bcx - 3, y: GROUND - 10, w: 6, h: 10, vx: d * (1.6 + rage * 0.3) * C, life: 260, death: 'sonecaChefe', anim: 0 });
+        }
+        if (--b.tm <= 0) { b.st = 'snooze'; b.tm = Math.round((120 - rage * 20) * Jn); }
+      } else if (b.st === 'complain') {
+        b.vx = 0;
+        b.face = sgn(pcx - bcx);
+        const shots = Math.min(3, 1 + rage);
+        if (b.tm % 24 === 0 && b.tm <= shots * 24) {
+          AUD.sfx('shoot');
+          lv.enemies.push(makeComplaint(bcx + b.face * 16, b.tm % 48 === 0 ? GROUND - 40 : GROUND - 16, b.face * (1.0 + rage * 0.2) * C, b.anim * 16 + b.tm));
+        }
+        if (--b.tm <= 0) { b.st = 'snooze'; b.tm = Math.round((120 - rage * 20) * Jn); }
+      } else if (b.st === 'snooze') {
+        b.vx = 0;
+        if (b.anim % 30 === 0) floatText(lv, bcx + 10, b.y - 2, 'Z', '#c9ecff');
+        if (--b.tm <= 0) { b.st = 'walk'; b.tm = 110; }
+      } else if (b.st === 'hop') {
+        if (b.onG && b.vy >= 0 && --b.tm <= 0) { b.st = 'walk'; b.tm = 90; }
+      } else if (b.st === 'dead') b.vx = 0;
+      b.vy = Math.min(b.vy + 0.3, 6);
+      const r = moveBody(lv, b);
+      b.onG = r.down;
+      bossTouch(lv, b, b.st === 'snooze', null, b.st === 'snooze');
+    };
+    b.onHit = () => { b.st = 'hop'; b.vy = -5; b.vx = -b.face * 2; b.tm = 10; AUD.sfx('ring'); };
+    b.draw = (cam) => {
+      if (blink(b)) return;
+      let fr = 'soneca', dx = 0;
+      if (b.st === 'snooze' || b.st === 'dead') fr = 'sonecaDorme';
+      else if (b.st === 'ring' && b.tm < 60) { fr = 'sonecaToca'; dx = (b.anim >> 1) % 2 ? 1 : -1; }
+      drawSpr(fr, b.x + b.w / 2 + dx, b.y + b.h, b.face < 0, 2, cam);
+      if (fr === 'sonecaToca') {
+        const cx = Math.round(b.x + b.w / 2 - cam), ty = Math.round(b.y - 2);
+        ctx.fillStyle = '#ffd34d';
+        ctx.fillRect(cx - 22, ty, 3, 1); ctx.fillRect(cx - 21, ty - 3, 1, 2); ctx.fillRect(cx + 19, ty, 3, 1); ctx.fillRect(cx + 20, ty - 3, 1, 2);
+      }
+    };
+    return b;
+  }
+  const BOSSES = { joao: boss1, cupido: boss2, soneca: bossSoneca, bocao: boss3, bolado: boss4 };
+
   function updateCelebration(lv) {
     lv.celebT++;
     const b = lv.deadBoss, p = lv.player;
@@ -883,16 +975,16 @@
       AUD.sfx('pop');
       const { aL, aR } = arenaBounds(lv);
       let jx, minX = aL + 2, maxX = aR - 12;
-      if (lv.idx === 0) jx = b.x + b.w / 2 - 5;
-      else if (lv.idx === 2) {
+      if (lv.def.joaoDoChefe) jx = b.x + b.w / 2 - 5;
+      else if (lv.def.boss === 'bocao') {
         const a0 = lv.arenaCol * TILE, poolL = a0 + 8 * TILE, poolR = a0 + 18 * TILE;
         if (p.x + p.w / 2 < (poolL + poolR) / 2) { jx = aL + 2; maxX = poolL - 12; }
         else { jx = aR - 12; minX = poolR + 2; }
       } else jx = aR - 14;
       lv.joao = { x: clamp(jx, minX, maxX), y: GROUND - 20, w: 10, h: 20, face: -1, anim: 0, arrived: false, minX, maxX };
       lv.boss = null;
-      if (lv.idx === 3) {
-        lv.mesa = { x: Math.round((aL + aR) / 2), y: GROUND };
+      if (lv.def.mesa) {
+        lv.mesa = { kind: lv.def.mesa, x: Math.round((aL + aR) / 2), y: GROUND };
         puff(lv, lv.mesa.x, GROUND - 10, true);
       }
       AUD.play('vitoria');
@@ -968,6 +1060,7 @@
     if (lv.amb.length < 16 && Math.random() < 0.08) {
       const a = { t: 0, kind };
       if (kind === 'cheiro') Object.assign(a, { x: rnd(0, VW), y: rnd(40, 180), vx: rnd(0.1, 0.4), vy: rnd(-0.3, -0.1), life: 220 });
+      else if (kind === 'folhinha') Object.assign(a, { x: rnd(0, VW), y: -4, vx: rnd(-0.2, 0.2), vy: rnd(0.3, 0.55), life: 600, c: pick(['#4f8f42', '#7cc04a', '#e8c25a']) });
       else if (kind === 'coracao') Object.assign(a, { x: rnd(0, VW), y: VH + 4, vx: rnd(-0.1, 0.1), vy: rnd(-0.5, -0.25), life: 600 });
       else if (kind === 'brilho') Object.assign(a, { x: rnd(0, VW), y: rnd(150, 222), vx: 0, vy: 0, life: 40 });
       else Object.assign(a, { x: rnd(0, VW), y: VH + 10, vx: rnd(-0.1, 0.2), vy: rnd(-0.35, -0.2), life: 700, r: rnd(6, 14) });
@@ -1034,6 +1127,8 @@
       case 'leaper': if (e.y < e.by + 6) drawSpr(e.vy > -2 ? 'boca' : 'bocaFechada', e.x + 8, e.y + 12, false, 1, cam); break;
       case 'leaf': drawSprC('folha', e.x + 4, e.y + 4, Math.sin(e.tm * 0.05) < 0, 1, cam); break;
       case 'smoke': ART.drawSmoke(ctx, Math.round(e.x + 8 - cam), Math.round(e.y + 5), lv.t, 1); break;
+      case 'bubble': ART.drawComplaint(ctx, e.x - cam, e.y, e.text, lv.t + e.ph); break;
+      case 'wave': ART.drawWave(ctx, e.x + e.w / 2 - cam, e.y, sgn(e.vx), lv.t); break;
     }
   }
 
@@ -1072,7 +1167,10 @@
       drawSpr((lv.t + c.x) % 160 < 8 ? 'gatoPisca' : 'gato', c.x + 6, c.y + 12, false, 1, cam);
       ctx.globalAlpha = 1;
     }
-    if (lv.mesa) drawSpr('mesa', lv.mesa.x, lv.mesa.y, false, 1, cam);
+    if (lv.mesa) {
+      if (lv.mesa.kind === 'brunch') ART.drawMesaBrunch(ctx, lv.mesa.x - cam, lv.mesa.y);
+      else drawSpr('mesa', lv.mesa.x, lv.mesa.y, false, 1, cam);
+    }
     for (const e of lv.enemies) if (e.active && e.kind !== 'leaf' && e.kind !== 'smoke') drawEnemy(lv, e, cam);
     if (lv.boss) lv.boss.draw(cam);
     if (lv.joao) {
@@ -1132,6 +1230,11 @@
         ctx.fillStyle = `rgba(255,255,255,${0.8 * s})`;
         ctx.fillRect(x - 1, y, 3, 1);
         ctx.fillRect(x, y - 1, 1, 3);
+      } else if (a.kind === 'folhinha') {
+        const sw = Math.round(Math.sin(a.t * 0.06) * 3);
+        ctx.fillStyle = a.c;
+        ctx.fillRect(x + sw, y, 3, 2);
+        ctx.fillRect(x + sw + (sw > 0 ? -1 : 3), y + 1, 1, 1);
       } else ART.circle(ctx, x, y, a.r, 'rgba(200,214,190,0.1)');
     }
   }
@@ -1265,12 +1368,14 @@
     x.drawImage(t, 0, 0, w * 4, h * 4);
     return `<img src="${c.toDataURL()}" alt="">`;
   }
-  const ENEMY_ICONS = [
-    () => icon('nariz1') + icon('narizinho') + icon('chefe1_a', 2),
-    () => icon('coracao') + icon('flecha') + icon('cupido1'),
-    () => procIcon(20, 34, (x) => ART.drawTongue(x, 10, 33, 1, 0)) + icon('boca'),
-    () => icon('folha') + icon('baseado1') + procIcon(26, 20, (x) => ART.drawSmoke(x, 13, 10, 0, 1)),
-  ];
+  // ícones dos inimigos na tela de início de cada fase (pela chave do chefão)
+  const ENEMY_ICONS = {
+    joao: () => icon('nariz1') + icon('narizinho') + icon('chefe1_a', 2),
+    cupido: () => icon('coracao') + icon('flecha') + icon('cupido1'),
+    soneca: () => procIcon(38, 17, (x) => ART.drawComplaint(x, 1, 1, 'AFF!', 0)) + icon('despertador1') + icon('travesseiro'),
+    bocao: () => procIcon(20, 34, (x) => ART.drawTongue(x, 10, 33, 1, 0)) + icon('boca'),
+    bolado: () => icon('folha') + icon('baseado1') + procIcon(26, 20, (x) => ART.drawSmoke(x, 13, 10, 0, 1)),
+  };
 
   function nextLevelIndex() {
     const i = save.cleared.findIndex((c) => !c);
@@ -1344,10 +1449,10 @@
     mode = 'intro';
     showOverlay(`
       <div class="painel tema${L.theme}">
-        <div class="fase-num">FASE ${L.idx + 1} DE 4</div>
+        <div class="fase-num">FASE ${L.idx + 1} DE ${NF}</div>
         <h1>${esc(UP(f.nome))}</h1>
         <p>${esc(f.intro)}</p>
-        <div class="inimigos">${ENEMY_ICONS[L.idx]()}</div>
+        <div class="inimigos">${(ENEMY_ICONS[L.def.boss] || (() => ''))()}</div>
         <p class="objetivo">${esc(f.objetivo)}</p>
         <p class="miudo">Ache os 3 gatinhos pretos escondidos! · Dificuldade: ${esc(UP(D().nome))}</p>
         <div class="linha"><button class="btn primary" data-act="comecar">COMEÇAR ▶</button></div>
@@ -1412,7 +1517,7 @@
     mode = 'clear';
     const i = L.idx, f = TX.fases[i];
     save.cleared[i] = true;
-    save.unlocked = Math.max(save.unlocked, Math.min(4, i + 2));
+    save.unlocked = Math.max(save.unlocked, Math.min(NF, i + 2));
     writeSave();
     const found = L.cats.filter((c) => save.cats[c.id]).length;
     showOverlay(`
@@ -1428,7 +1533,7 @@
               <span>${icon(L.def.item, 2)} ${L.itemCount}</span>
               <span>mortes: ${L.deaths}</span>
             </div>
-            <button class="btn primary" data-act="proxima">${i < 3 ? 'PROXIMA FASE ▶' : 'CONTINUAR ▶'}</button>
+            <button class="btn primary" data-act="proxima">${i < NF - 1 ? 'PROXIMA FASE ▶' : 'CONTINUAR ▶'}</button>
           </div>
         </div>
       </div>`);
@@ -1448,7 +1553,7 @@
         ${(TX.figurinhas || []).length ? `<div class="figurinhas">${TX.figurinhas.map((f) => `<img src="${esc(f)}" alt="">`).join('')}</div>` : ''}
         <div class="galeria">${fotos}</div>
         <div class="stats" style="justify-content:center">
-          <span>${icon('icoGato', 2)} ${total}/12 gatinhos</span>
+          <span>${icon('icoGato', 2)} ${total}/${NF * 3} gatinhos</span>
           <span>morreu ${save.deaths} vezes (todas de amor)</span>
         </div>
         <div class="assinatura">${esc(TX.assinatura)}</div>
@@ -1516,7 +1621,7 @@
       case 'chefao': L.lives = D().vidas; respawn(); break;
       case 'reiniciar': AUD.resume(); startLevel(L.idx, true); break;
       case 'continuar': resumeGame(); break;
-      case 'proxima': if (L.idx < 3) startLevel(L.idx + 1); else showEnding(); break;
+      case 'proxima': if (L.idx < NF - 1) startLevel(L.idx + 1); else showEnding(); break;
     }
   }
 
@@ -1553,7 +1658,7 @@
   function boot() {
     const fase = parseInt(params.get('fase'), 10);
     const tela = params.get('tela');
-    if (fase >= 1 && fase <= 4) {
+    if (fase >= 1 && fase <= NF) {
       L = createLevel(fase - 1);
       const col = parseInt(params.get('x'), 10);
       if (col >= 0) L.respawn = { x: col * TILE + 3, y: 0 };

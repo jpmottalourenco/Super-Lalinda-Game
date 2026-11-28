@@ -87,7 +87,7 @@ p, .txt { font-family: 'VT323', monospace; font-size: clamp(18px, 4.4vmin, 30px)
 .titulo-tela .linha { margin-top: clamp(8px, 1.8vmin, 14px); }
 
 /* seleção de fases */
-.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vmin, 16px); }
+.grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 2vmin, 16px); }
 .card {
   font-family: inherit; color: #fff; cursor: pointer; padding: 8px; background: #2a1a3e;
   border: 3px solid #fff; box-shadow: 0 4px 0 #1b1214; display: flex; flex-direction: column; gap: 6px; align-items: center;
@@ -113,6 +113,7 @@ p, .txt { font-family: 'VT323', monospace; font-size: clamp(18px, 4.4vmin, 30px)
 .tema2 { border-color: #ff8fb1; }
 .tema3 { border-color: #5fe0d2; }
 .tema4 { border-color: #9ad94f; }
+.tema5 { border-color: #ffb36b; }
 
 /* morte */
 .morte h1 { color: #ff8fb1; text-shadow: 3px 3px 0 #1b1214; }
@@ -147,7 +148,7 @@ p, .txt { font-family: 'VT323', monospace; font-size: clamp(18px, 4.4vmin, 30px)
 .figurinhas img { height: clamp(90px, 24vmin, 170px); width: auto; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.45)); }
 .figurinhas img:nth-child(odd) { transform: rotate(-6deg); }
 .figurinhas img:nth-child(even) { transform: rotate(5deg); }
-.galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 1em 0; }
+.galeria { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 1em 0; }
 .galeria figure { margin: 0; background: #fffaf0; padding: 5px 5px 16px; box-shadow: 4px 4px 0 rgba(0,0,0,.4); }
 .galeria figure:nth-child(odd) { transform: rotate(-2deg); }
 .galeria figure:nth-child(even) { transform: rotate(2deg); }

@@ -118,6 +118,17 @@ window.AUDIO = (() => {
         T('drum', null, 0.2, drums('k...s...k.k.s...')),
       ],
     },
+    brunch: {
+      bpm: 118, loop: true,
+      tracks: [
+        T('tone', 'pulse25', 0.12, melody(
+          'A5 C6 A5 F5 G5_2 A5_2 | Bb5 A5 G5 F5 E5_4 | G5 Bb5 G5 E5 F5_2 G5_2 | A5 G5 F5 D5 C5_4 |' +
+          'A5 C6 A5 F5 G5_2 A5_2 | Bb5 D6 C6 Bb5 A5_2 G5_2 | F5 A5 G5 E5 F5_2 D5_2 | C5_2 E5_2 F5_4')),
+        T('tone', 'triangle', 0.32, bass(['F', 'C', 'C', 'F', 'F', 'Bb', 'C', 'F'], 'R..FO.F.', 2)),
+        T('chord', 'pulse12', 0.04, chords(['F', 'C', 'C', 'F', 'F', 'Bb', 'C', 'F'], 'x..x..x.', 4)),
+        T('drum', null, 0.16, drums('k..hs.hkk.h.s.h.')),
+      ],
+    },
     chefao: {
       bpm: 160, loop: true,
       tracks: [
@@ -387,6 +398,7 @@ window.AUDIO = (() => {
       o.stop(t + 0.45);
     },
     heart() { blips([784, 988, 1318], 0.08, 'triangle', 0.25); },
+    ring() { blips(Array.from({ length: 14 }, (_, i) => (i % 2 ? 2093 : 1760)), 0.035, 'square', 0.07); },
   };
   function sfx(name) {
     if (!ok() || !S[name]) return;
