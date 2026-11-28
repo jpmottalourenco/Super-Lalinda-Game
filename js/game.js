@@ -754,14 +754,31 @@
   }
 
   // 3. Bocão da Cachoeira
+  // Ele sempre sai da água pelo barranco do lado OPOSTO ao da Lalinda (com bolhas avisando antes),
+  // dá a lambida, cansa e volta pra água. Ela atravessa o lago pelas pedras e pisa nele quando cansa.
   function boss3(lv) {
     const a0 = lv.arenaCol * TILE;
     const poolL = a0 + 8 * TILE, poolR = a0 + 18 * TILE, poolC = (poolL + poolR) / 2;
-    const bankL = a0 + 4 * TILE + 8, bankR = a0 + 21 * TILE + 8;
-    const b = { x: poolC - 20, y: GROUND + 6, w: 40, h: 26, vx: 0, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 130, face: -1, anim: 0, tongue: 0, death: 'bocao' };
+    // emerge = onde ele sai da água (beirada do lago, longe das pedras); land = onde pousa no barranco
+    const SIDE = {
+      L: { emerge: poolL + 18, land: poolL - 40, min: a0 + TILE, max: poolL },
+      R: { emerge: poolR - 18, land: poolR + 40, min: poolR, max: lv.w - TILE },
+    };
+    const b = { x: poolC - 20, y: GROUND + 6, w: 40, h: 26, vx: 0, vy: 0, hp: D().chefeHp, maxHp: D().chefeHp, inv: 0, st: 'intro', tm: 130, face: -1, anim: 0, tongue: 0, side: 'R', death: 'bocao' };
     splash(lv, poolC, GROUND);
     say(lv, b, TX.fases[lv.idx].chefaoEntrada, 120);
-    const goBack = () => { b.st = 'back'; b.vy = -6; b.vx = (poolC - b.w / 2 - b.x) / 48; b.tongue = 0; };
+    const pcxNow = () => lv.player.x + lv.player.w / 2;
+    const onBank = (s, x) => x >= SIDE[s].min - 4 && x <= SIDE[s].max + 4;
+    const startUnder = (t) => {
+      b.st = 'under';
+      b.tm = t;
+      b.tongue = 0;
+      b.side = pcxNow() < poolC ? 'R' : 'L';
+      b.x = SIDE[b.side].emerge - b.w / 2;
+      b.y = GROUND + 8;
+    };
+    // volta pra água com um pulinho curto, pela beirada do próprio lado (não passa pelas pedras)
+    const goBack = () => { b.st = 'back'; b.tongue = 0; b.vy = -4.6; b.vx = (SIDE[b.side].emerge - (b.x + b.w / 2)) / 43; };
     b.update = () => {
       const p = lv.player, pcx = p.x + p.w / 2, bcx = b.x + b.w / 2, rage = b.maxHp - b.hp, C = D().chefeVel, Jn = D().janela;
       b.anim++;
@@ -772,26 +789,28 @@
         if (--b.tm <= 0) b.st = 'sink';
       } else if (b.st === 'sink') {
         b.y += 1.5;
-        if (b.y > GROUND + 8) { b.st = 'under'; b.tm = 60; splash(lv, bcx, GROUND); }
+        if (b.y > GROUND + 8) { splash(lv, bcx, GROUND); startUnder(Math.round(70 / C)); }
       } else if (b.st === 'under') {
-        if (b.tm === 59) b.x = clamp(poolC - 20 + rnd(-30, 30), poolL, poolR - b.w);
-        if (b.anim % 6 === 0) addPart(lv, { x: b.x + b.w / 2 + rnd(-8, 8), y: GROUND + 2, vy: -0.6, life: 20, color: '#e8fbff', size: 2 });
+        // bolhas bem visíveis onde ele vai sair
+        if (b.anim % 4 === 0) for (let k = 0; k < 2; k++) addPart(lv, { x: SIDE[b.side].emerge + rnd(-14, 14), y: GROUND + 2, vy: -0.8, life: 24, color: '#ffffff', size: 3 });
         if (--b.tm <= 0) {
-          const target = pcx < poolC ? bankL : bankR;
-          b.vy = -7;
-          b.vx = (target - b.w / 2 - b.x) / 56;
+          // se ela correu pro barranco onde ele ia pousar, ele troca de lado (nunca cai em cima dela)
+          if (onBank(b.side, pcx)) { b.side = b.side === 'L' ? 'R' : 'L'; b.x = SIDE[b.side].emerge - b.w / 2; }
+          const S2 = SIDE[b.side];
           b.y = GROUND + 4;
+          b.vy = -4.6;
+          b.vx = (S2.land - S2.emerge) / 28;
+          b.face = sgn(S2.land - S2.emerge);
           b.st = 'leap';
           AUD.sfx('splash');
-          splash(lv, bcx, GROUND);
-          if (rage > 0) {
-            for (let i = 0; i < rage; i++) {
-              const m = makeEnemy({ t: 'm', x: poolL + 16 + ((Math.random() * (poolR - poolL - 48)) | 0), y: GROUND });
-              m.active = true;
-              m.temp = true;
-              m.tm = 20 + i * 30;
-              lv.enemies.push(m);
-            }
+          splash(lv, S2.emerge, GROUND);
+          // boquinhas pulam só no vão do meio, entre as duas pedras
+          for (let i = 0; i < rage; i++) {
+            const m = makeEnemy({ t: 'm', x: a0 + (12 + (i % 2)) * TILE, y: GROUND });
+            m.active = true;
+            m.temp = true;
+            m.tm = 20 + i * 35;
+            lv.enemies.push(m);
           }
         }
       } else if (b.st === 'leap') {
@@ -807,12 +826,12 @@
             b.tm = 70;
             lv.shake = 6;
             AUD.sfx('land');
-          } else if (b.y > GROUND + 8) { b.st = 'under'; b.tm = 50; }
+          } else if (b.y > GROUND + 8) startUnder(50);
         }
       } else if (b.st === 'lick') {
         b.face = sgn(pcx - bcx);
         const el = 70 - b.tm;
-        b.tongue = b.tm > 14 ? Math.min(el * 3.2 * C, (64 + rage * 10) * C) : Math.max(0, b.tongue - 6);
+        b.tongue = b.tm > 14 ? Math.min(el * 3.2 * C, (56 + rage * 8) * C) : Math.max(0, b.tongue - 6);
         if (b.tm === 62) AUD.sfx('lick');
         if (--b.tm <= 0) { b.st = 'tired'; b.tm = Math.round((120 - rage * 20) * Jn); b.tongue = 0; }
       } else if (b.st === 'tired') {
@@ -821,9 +840,10 @@
         b.vy += 0.25;
         b.x += b.vx;
         b.y += b.vy;
-        if (b.vy > 0 && b.y > GROUND + 8) { b.st = 'under'; b.tm = Math.round((60 - rage * 10) / C); splash(lv, b.x + b.w / 2, GROUND); }
+        if (b.vy > 0 && b.y > GROUND + 8) { splash(lv, b.x + b.w / 2, GROUND); startUnder(Math.round((60 - rage * 10) / C)); }
       }
-      if (b.y < GROUND - 4 && b.st !== 'dead') bossTouch(lv, b, b.st === 'tired', { x: b.x + 2, y: b.y + 4, w: b.w - 4, h: b.h - 4 }, b.st === 'tired');
+      // cansado: dá pra pisar e encostar não mata · voltando pra água: não machuca
+      if (b.y < GROUND - 4 && b.st !== 'dead') bossTouch(lv, b, b.st === 'tired', { x: b.x + 2, y: b.y + 4, w: b.w - 4, h: b.h - 4 }, b.st === 'tired' || b.st === 'back');
       if (b.tongue > 4 && lv.player.alive && !lv.celebrating) {
         const th = { x: b.face > 0 ? b.x + b.w - 6 : b.x + 6 - b.tongue, y: b.y + 17, w: b.tongue, h: 6 };
         if (overlap(lv.player, th)) killPlayer('lingua');
