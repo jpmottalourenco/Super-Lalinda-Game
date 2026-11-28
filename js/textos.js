@@ -15,7 +15,16 @@ window.TEXTOS = {
   //  Pode quebrar em parágrafos usando \n\n
   // ---------------------------------------------------------------
   mensagemFinal:
-    "[João, escreva aqui a sua carta final. Ela fica no arquivo jogo/js/textos.js, no campo mensagemFinal.]",
+    "Parabéns, princesa! Você concluiu o nosso desafio de amor de 6 meses! Fiz esse joguinho para tentar nos lembrar de coisas que amamos e de momentos que tivemos juntos. Espero que tenha gostado da experiência e se divertido.\n\n" +
+    "Fico muito feliz de hoje podermos estar comemorando nossos 6 meses de namoro! Eu te amo muito mesmo e te agradeço mais uma vez por me dar o privilégio de viver ao seu lado. Eu enxergo você como uma pessoa realmente muito especial: educada, atenciosa, empática, inteligente e, é claro, linda!\n\n" +
+    "Eu sei que em certos momentos não foi fácil, mas fico extremamente realizado e contente que conseguimos chegar até aqui. A nossa relação foi marcada por alguns momentos de muita dificuldade e incerteza; acredito que muita coisa aconteceu em um período muito curto de tempo. Por vezes, isso nos faz esquecer quantos momentos lindos, aconchegantes e únicos nós vivemos. Espero que, através dessa brincadeira, você tenha conseguido resgatar algumas das melhores sensações e memórias que temos.\n\n" +
+    "Feliz 6 meses, minha princesa! Te amo muito e pode contar comigo sempre! Njan ninne snehikkunnu!",
+
+  // ---------------------------------------------------------------
+  //  FIGURINHAS (aparecem embaixo da carta)
+  //  Coloque os arquivos na pasta jogo/figurinhas e liste aqui, ex.: ["figurinhas/1.webp", "figurinhas/2.webp"]
+  // ---------------------------------------------------------------
+  figurinhas: [],
 
   fases: [
     {

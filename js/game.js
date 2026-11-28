@@ -1445,6 +1445,7 @@
         <h1>VOCE ZEROU!</h1>
         <h2>Feliz 6 meses, ${esc(TX.nomeDela)} ♥</h2>
         <div class="carta">${esc(TX.mensagemFinal)}</div>
+        ${(TX.figurinhas || []).length ? `<div class="figurinhas">${TX.figurinhas.map((f) => `<img src="${esc(f)}" alt="">`).join('')}</div>` : ''}
         <div class="galeria">${fotos}</div>
         <div class="stats" style="justify-content:center">
           <span>${icon('icoGato', 2)} ${total}/12 gatinhos</span>
