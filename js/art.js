@@ -10,6 +10,8 @@ window.ART = (() => {
     e: '#1b1214', c: '#e6dfca', C: '#cdb58a', n: '#9a6232', N: '#5e3b24',
     t: '#5fe0d2', T: '#1f9c98', v: '#b6f04a', z: '#8a8a96', Z: '#4b4b58',
     x: '#f6f1e4', q: '#e9edf5',
+    // papel pardo do baseado (claro, médio, sombra)
+    a: '#d2a675', A: '#b3865a', u: '#8e6644',
   };
 
   const mk = (w, h) => {
@@ -287,39 +289,40 @@ window.ART = (() => {
     '......G......',
   ], { outline: 'rgba(10,40,15,0.8)' });
 
-  // baseado rolando: piteira bege na ponta fina, papel em cone e brasa na ponta larga
+  // baseado rolando: papel pardo em cone (ponta fina arredondada), faixas da dobra do papel,
+  // brasa torcida na ponta larga e fumacinha subindo
   add('baseado1', [
-    '..................z.',
-    '...................z',
-    '...........xxxxxxx..',
-    '.......xxxxxxxxxxxRo',
-    'CCCCxxxxxkxxxkxxxxRr',
-    'CzCzxgxxxxxRRxxgxxRo',
-    'CCCCxxxxxxxxxxxxxxRr',
-    '.......xxxxxxxxxxxRo',
-    '...........xxxxxxx..',
+    '......................z.',
+    '.....................z..',
+    '......................z.',
+    '.............aaaaaaaa...',
+    '.....aaaaaAaaaaaAaaaaRo.',
+    '.aaaaaaaaAAaaaaaAAaaaro.',
+    '.AAAAAAAAuAAAAAAuAAAARo.',
+    '.....uuuuuuuuAAAAAAAAr..',
+    '.............uuuuuuuu...',
   ], LO);
   add('baseado2', [
-    '...................z',
-    '..................z.',
-    '...........xxxxxxx..',
-    '.......xxxxxxxxxxxRr',
-    'CCCCxxxxxkxxxkxxxxRo',
-    'CzCzxgxxxxxRRxxgxxRr',
-    'CCCCxxxxxxxxxxxxxxRo',
-    '.......xxxxxxxxxxxRr',
-    '...........xxxxxxx..',
+    '.....................z..',
+    '......................z.',
+    '.....................z..',
+    '.............aaaaaaaa...',
+    '.....aaaaaAaaaaaAaaaaro.',
+    '.aaaaaaaaAAaaaaaAAaaaRo.',
+    '.AAAAAAAAuAAAAAAuAAAAro.',
+    '.....uuuuuuuuAAAAAAAAR..',
+    '.............uuuuuuuu...',
   ], LO);
   add('baseadoAmassado', [
-    '....................',
-    '....................',
-    '....................',
-    '....................',
-    '....................',
-    '....................',
-    '....................',
-    'CCCCxxzxxxgxzxxxxxZZ',
-    'CzCzxxxxxxxxxxxgxxZZ',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '.aaaaaAaaaaaaAaaaaaaaZZ.',
+    '.uuuuuuuuuuuuuuuuuuuuZ..',
   ], LO);
 
   // ---------------- gatinho preto ----------------
@@ -375,7 +378,9 @@ window.ART = (() => {
     '....CCCCCC....',
   ];
   const BOL_LEGS = ['...kk....kk...', '...kk....kk...', '..kkk....kkk..'];
-  add('bolado', [...BOL_TOP, '..xZZxxxxZZx..', '..xwkxxxxwkx..', ...BOL_MID, ...BOL_LEGS], LO);
+  // o chefão também é de papel pardo, como os baseados da fase
+  const BOL_PAL = { x: '#d2a675', g: '#b3865a', C: '#b3865a' };
+  add('bolado', [...BOL_TOP, '..xZZxxxxZZx..', '..xwkxxxxwkx..', ...BOL_MID, ...BOL_LEGS], { ...LO, pal: BOL_PAL });
   add('boladoChapado', [
     '..............',
     '..............',
@@ -386,7 +391,7 @@ window.ART = (() => {
     '..xZZZxxZZZx..',
     '..xrrkxxrrkx..',
     ...BOL_MID, ...BOL_LEGS,
-  ], LO);
+  ], { ...LO, pal: BOL_PAL });
   add('mesa', [
     '..........................y.y...........',
     '.........................yCyCy..........',

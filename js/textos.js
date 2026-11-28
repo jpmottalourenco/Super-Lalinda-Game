@@ -64,7 +64,7 @@ window.TEXTOS = {
     },
     {
       nome: "Quebra e Manda",
-      intro: "Primeiro a gente quebra e depois a gente manda!",
+      intro: "Primeiro a gente quebra e depois a gente manda! Mas antes, sobreviva às folhas, aos baseados e à fumaça.",
       objetivo: "Fuja das folhas e dos baseados até chegar no jantar. Dá pra pular nos baseados.",
       memoria: "Quebra e manda, tipo top coisas que amamos fazer juntos. Mandou muito no jogo, linda! Missão cumprida.",
       chefao: "O Bolado Gigante",
