@@ -24,7 +24,7 @@ window.TEXTOS = {
   //  FIGURINHAS (aparecem embaixo da carta)
   //  Coloque os arquivos na pasta jogo/figurinhas e liste aqui, ex.: ["figurinhas/1.webp", "figurinhas/2.webp"]
   // ---------------------------------------------------------------
-  figurinhas: [],
+  figurinhas: ["figurinhas/1.webp", "figurinhas/2.webp"],
 
   fases: [
     {
