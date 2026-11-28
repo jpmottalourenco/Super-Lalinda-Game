@@ -64,9 +64,8 @@ window.TEXTOS = {
     },
     {
       nome: "Quebra e Manda",
-      intro:
-        "Primeiro a gente quebra e manda. Depois a gente come junto. Mas antes, sobreviva às folhas, aos cigarros e à fumaça.",
-      objetivo: "Fuja das folhas e dos cigarros até chegar no jantar. Dá pra pular nos cigarros.",
+      intro: "Primeiro a gente quebra e depois a gente manda!",
+      objetivo: "Fuja das folhas e dos baseados até chegar no jantar. Dá pra pular nos baseados.",
       memoria: "Quebra e manda, tipo top coisas que amamos fazer juntos. Mandou muito no jogo, linda! Missão cumprida.",
       chefao: "O Bolado Gigante",
       chefaoEntrada: "Quebra e manda, chefia!",
@@ -97,7 +96,7 @@ window.TEXTOS = {
     bocao: ["O Bocão te engoliu. Que beijão.", "Lambida nível chefão."],
     agua: ["Caiu na água... e as bocas estavam esperando.", "Splash! Água gelada demais."],
     folha: ["Uma folha caiu em você. Agora tá tudo em câmera lenta.", "Bateu a brisa."],
-    cigarro: ["Atropelada por um cigarro. Fumar faz mal, sabia?", "Bituca no pé."],
+    baseado: ["Atropelada por um baseado rolando. Que brisa!", "Pisou na ponta. Queimou o pé."],
     fumaca: ["Inalou demais. Deu larica.", "Ficou chapadinha na fumaça."],
     bolado: ["O Bolado Gigante passou por cima de você.", "Quebrou e mandou... você pro chão."],
     buraco: ["Caiu no buraco. Acontece com as melhores.", "Ops. Faltou chão."],

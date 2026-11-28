@@ -313,7 +313,7 @@
       case 't': return Object.assign(e, { kind: 'tongue', stomp: false, x: gx, y: gy, w: 16, h: 16, bx: gx + 8, by: gy + TILE, ext: 0, st: 'hidden', tm: 30 + (((gx / TILE) * 37) % 120), death: 'lingua' });
       case 'm': return Object.assign(e, { kind: 'leaper', stomp: false, x: gx, y: gy + 8, by: gy, w: 16, h: 10, st: 'wait', tm: 40 + (((gx / TILE) * 29) % 80), death: 'boca' });
       case 'f': return Object.assign(e, { kind: 'spawner', stomp: false, x: gx, y: gy, w: 0, h: 0, tm: ((gx / TILE) * 13) % 60 });
-      case 'x': return Object.assign(e, { kind: 'walker', x: gx, y: gy + 10, w: 18, h: 6, speed: 0.8, spr: ['cigarro1', 'cigarro2'], death: 'cigarro', ledge: false, squash: 'cigarroAmassado' });
+      case 'x': return Object.assign(e, { kind: 'walker', x: gx, y: gy + 10, w: 18, h: 6, speed: 0.8, spr: ['baseado1', 'baseado2'], death: 'baseado', ledge: false, squash: 'baseadoAmassado' });
       case 's': return Object.assign(e, { kind: 'smoke', stomp: false, x: gx, y: gy, x0: gx + 8, y0: gy + 8, w: 16, h: 10, ph: gx % 100, death: 'fumaca' });
     }
     return Object.assign(e, { kind: 'none', alive: false });
@@ -1269,7 +1269,7 @@
     () => icon('nariz1') + icon('narizinho') + icon('chefe1_a', 2),
     () => icon('coracao') + icon('flecha') + icon('cupido1'),
     () => procIcon(20, 34, (x) => ART.drawTongue(x, 10, 33, 1, 0)) + icon('boca'),
-    () => icon('folha') + icon('cigarro1') + procIcon(26, 20, (x) => ART.drawSmoke(x, 13, 10, 0, 1)),
+    () => icon('folha') + icon('baseado1') + procIcon(26, 20, (x) => ART.drawSmoke(x, 13, 10, 0, 1)),
   ];
 
   function nextLevelIndex() {

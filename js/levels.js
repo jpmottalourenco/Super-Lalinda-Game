@@ -7,7 +7,7 @@
 //  n  nariz que anda      j  nariz que pula
 //  h  coração que quica   c  cupido (atira flechas)
 //  t  língua que sai do chão            m  boca que pula da água
-//  f  folhas caindo do teto             x  cigarro rolando     s  nuvem de fumaça
+//  f  folhas caindo do teto             x  baseado rolando     s  nuvem de fumaça
 window.LEVELS = (() => {
   const ROWS = 14;
   function build(chunks) {

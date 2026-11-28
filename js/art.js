@@ -287,29 +287,39 @@ window.ART = (() => {
     '......G......',
   ], { outline: 'rgba(10,40,15,0.8)' });
 
-  add('cigarro1', [
-    '...................z',
-    '..................z.',
-    'YYYYxxxxxxxxxxxxxxRo',
-    'YyYYxxxxkxxxkxxxxxRr',
-    'YYyYxxxxxxRRxxxxxxRo',
-    'YYYYxxxxxxxxxxxxxxRr',
-  ], LO);
-  add('cigarro2', [
+  // baseado rolando: piteira bege na ponta fina, papel em cone e brasa na ponta larga
+  add('baseado1', [
     '..................z.',
     '...................z',
-    'YYYYxxxxxxxxxxxxxxRr',
-    'YyYYxxxxkxxxkxxxxxRo',
-    'YYyYxxxxxxRRxxxxxxRr',
-    'YYYYxxxxxxxxxxxxxxRo',
+    '...........xxxxxxx..',
+    '.......xxxxxxxxxxxRo',
+    'CCCCxxxxxkxxxkxxxxRr',
+    'CzCzxgxxxxxRRxxgxxRo',
+    'CCCCxxxxxxxxxxxxxxRr',
+    '.......xxxxxxxxxxxRo',
+    '...........xxxxxxx..',
   ], LO);
-  add('cigarroAmassado', [
+  add('baseado2', [
+    '...................z',
+    '..................z.',
+    '...........xxxxxxx..',
+    '.......xxxxxxxxxxxRr',
+    'CCCCxxxxxkxxxkxxxxRo',
+    'CzCzxgxxxxxRRxxgxxRr',
+    'CCCCxxxxxxxxxxxxxxRo',
+    '.......xxxxxxxxxxxRr',
+    '...........xxxxxxx..',
+  ], LO);
+  add('baseadoAmassado', [
     '....................',
     '....................',
     '....................',
     '....................',
-    'YYYYxxzxxxzxxxxxxZZZ',
-    'YYYYxxxxxxxxxxxxxxZZ',
+    '....................',
+    '....................',
+    '....................',
+    'CCCCxxzxxxgxzxxxxxZZ',
+    'CzCzxxxxxxxxxxxgxxZZ',
   ], LO);
 
   // ---------------- gatinho preto ----------------
