@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lalilinda" />
+  <meta name="theme-color" content="#120a1c" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Super Lalilinda World</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8435a' d='M2 0h2v1h1v1h2V1h1V0h2v1h1v1h1v4h-1v1h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="tela" width="400" height="224"></canvas>
+    <div id="touch" class="hidden">
+      <button data-k="left" aria-label="Esquerda">◀</button>
+      <button data-k="right" aria-label="Direita">▶</button>
+      <button data-k="jump" aria-label="Pular">PULA</button>
+    </div>
+    <button id="btnPausa" class="hidden" aria-label="Pausar">II</button>
+    <div id="overlay"></div>
+    <div id="girar">
+      <div class="girar-icone">📱</div>
+      <p>Gira o celular de lado, Lalilinda!</p>
+    </div>
+  </div>
+  <script src="js/textos.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
