@@ -352,8 +352,19 @@ window.ART = (() => {
   add('carrapato', ['....RR....', '...RRRR...', 'N.nnnnnn.N', '.NnwnnwnN.', 'N.nnnnnn.N', '.NnnnnnnN.', 'N.nnnnnn.N', '..nnnnnn..', '...nnnn...'], LO);
   // cookie com gotas de chocolate (item da fase 5)
   add('cookie', ['...AAAA...', '.AaaaaaaA.', 'AaaNaaaaaA', 'AaaaaaNaaA', 'AaNaaaaaaA', 'AaaaaNaaaA', 'AaaaaaaaNA', '.AaNaaaaA.', '...AAAA...'], { ...LO, pal: { N: '#4a2a14' } });
-  // croissant (item do brunch)
-  add('croissant', ['...YYYYYY...', '.YyyWyyWyyY.', 'YyyWyyWyyWyY', 'YyWyyWyyWyyY', '.YyyyyyyyyY.', '..YY....YY..'], { ...LO, pal: { Y: '#c47a2c', y: '#e9a94a', W: '#f7d27a' } });
+  // xícara de matcha (item do brunch): xícara branca, matcha verde com desenho de leite, fumacinha e pires
+  add('matcha', [
+    '...W...W....',
+    '....W...W...',
+    '..qqqqqqq...',
+    '.qvvvvvvvq..',
+    '.qvvwwwvvqqq',
+    '.qqvvvvvqq.q',
+    '.qqqqqqqqq.q',
+    '..qqqqqqqqq.',
+    '...qqqqqq...',
+    'WWWWWWWWWWW.',
+  ], { ...LO, pal: { v: '#86c04e', q: '#fbfcff', W: '#c3cad6', w: '#f4f1e2' } });
 
   // ---------------- brunch: despertador, travesseiro e a Soneca Suprema ----------------
   const DESP_TOP = [
@@ -370,17 +381,19 @@ window.ART = (() => {
   ];
   add('despertador1', [...DESP_TOP, '...k....k...', '..kk....kk..'], LO);
   add('despertador2', [...DESP_TOP, '....k..k....', '...kk..kk...'], LO);
+  // travesseiro: formato clássico com as 4 pontas, fronha azul clarinha, sombra embaixo e carinha dormindo
   add('travesseiro', [
-    '..WWWWWWWWWW..',
-    '.WqqqqqqqqqqW.',
-    'WqqqqqqqqqqqqW',
-    'WqqkkqqqqkkqqW',
-    'WqqqqqqqqqqqqW',
-    'WqqqqqppqqqqqW',
-    'WqqqqqqqqqqqqW',
-    '.WqqqqqqqqqqW.',
-    '..WWWWWWWWWW..',
-  ], LO);
+    'WWW............WWW',
+    'WqqWWWWWWWWWWWWqqW',
+    '.WqqqqqqqqqqqqqqW.',
+    '.WqqqqqqqqqqqqqqW.',
+    '.WqqkkqqqqqqkkqqW.',
+    '.WqqqqqqppqqqqqqW.',
+    '.WSqqqqqqqqqqqqSW.',
+    '.WSSqqqqqqqqqqSSW.',
+    'WSSWWWWWWWWWWWWSSW',
+    'WWW............WWW',
+  ], { ...LO, pal: { W: '#7f97c8', q: '#eef4ff', S: '#c4d4f0', p: '#ff9ab8' } });
   const SON_TOP = [
     '.yy..........yy.',
     'yyyy...kk...yyyy',
@@ -1038,10 +1051,12 @@ window.ART = (() => {
     ctx.fillStyle = '#9a6232'; ctx.fillRect(cx - 5, gy - 27, 10, 3);
     ctx.fillStyle = '#7cc04a'; ctx.fillRect(cx - 4, gy - 28, 8, 2);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 2, gy - 28, 1, 1); ctx.fillRect(cx + 2, gy - 28, 1, 1);
-    // croissant e suco
-    ctx.drawImage(S.croissant.r, cx + 7, gy - 30);
-    ctx.fillStyle = '#ff9a2c'; ctx.fillRect(cx + 19, gy - 29, 3, 7);
-    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(cx + 19, gy - 29, 3, 1);
+    // tigelinha de homus com azeite e matcha
+    ctx.fillStyle = '#c3cad6'; ctx.fillRect(cx + 7, gy - 25, 9, 3);
+    ctx.fillStyle = '#e8d3a0'; ctx.fillRect(cx + 8, gy - 26, 7, 1);
+    ctx.fillStyle = '#d9a54a'; ctx.fillRect(cx + 10, gy - 26, 2, 1);
+    ctx.fillStyle = '#7cc04a'; ctx.fillRect(cx + 13, gy - 26, 1, 1);
+    ctx.drawImage(S.matcha.r, cx + 15, gy - 34);
   }
 
   return { S, makeTiles, makeBackground, drawBackground, drawTongue, drawSmoke, drawCheckpoint, drawStars, drawBubble, textOutline, iconURL, circle, drawComplaint, drawWave, drawMesaBrunch };

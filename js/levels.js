@@ -111,7 +111,7 @@ window.LEVELS = (() => {
   return [
     { theme: 1, map: fase1, item: 'flor', music: 'fase1', boss: 'joao', joaoDoChefe: true },
     { theme: 2, map: fase2, item: 'carta', music: 'fase2', boss: 'cupido' },
-    { theme: 5, map: faseBrunch, item: 'croissant', music: 'brunch', boss: 'soneca', mesa: 'brunch' },
+    { theme: 5, map: faseBrunch, item: 'matcha', music: 'brunch', boss: 'soneca', mesa: 'brunch' },
     { theme: 3, map: fase3, item: 'carrapato', music: 'fase3', boss: 'bocao' },
     { theme: 4, map: fase4, item: 'cookie', music: 'fase4', boss: 'bolado', mesa: 'jantar' },
   ];

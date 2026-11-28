@@ -320,12 +320,12 @@
       case 's': return Object.assign(e, { kind: 'smoke', stomp: false, x: gx, y: gy, x0: gx + 8, y0: gy + 8, w: 16, h: 10, ph: gx % 100, death: 'fumaca' });
       case 'r': return Object.assign(makeComplaint(gx + 8, gy + 8, 0, gx), { active: false });
       case 'd': return Object.assign(e, { kind: 'walker', x: gx + 2, y: gy + 3, w: 12, h: 12, speed: 0.55, spr: ['despertador1', 'despertador2'], death: 'soneca', ledge: true });
-      case 'v': return Object.assign(e, { kind: 'hopper', x: gx + 1, y: gy + 6, w: 14, h: 9, speed: 0.45, jv: -3.8, wait: 30, waitMax: 60, spr: ['travesseiro'], death: 'travesseiro', ledge: true, puffy: true });
+      case 'v': return Object.assign(e, { kind: 'hopper', x: gx, y: gy + 6, w: 16, h: 10, speed: 0.45, jv: -3.8, wait: 30, waitMax: 60, spr: ['travesseiro'], death: 'travesseiro', ledge: true, puffy: true });
     }
     return Object.assign(e, { kind: 'none', alive: false });
   }
   // balão de reclamação: parado (vx = 0) flutua indo e voltando; com vx, voa em linha reta (atirado pelo chefão)
-  const RECLAMACOES = ['AFF!', 'CARO', 'FILA', 'SONO', 'NAO!', 'MEH'];
+  const RECLAMACOES = ['POXA', 'CARO', 'DIETA', 'SONO', 'NAO!', 'MEH'];
   function makeComplaint(cx, cy, vx, seed) {
     const text = RECLAMACOES[Math.abs(Math.round(seed / 16)) % RECLAMACOES.length];
     const w = text.length * 8 + 6, h = 13;
@@ -1116,6 +1116,14 @@
       case 'hopper': {
         const fr = e.spr[(e.anim >> 3) % e.spr.length];
         drawSpr(fr, e.x + e.w / 2, e.y + e.h, e.dir < 0, 1, cam);
+        if (e.puffy) {
+          // "z" subindo em cima do travesseiro, pra deixar claro que é sono
+          ctx.font = '8px "Press Start 2P", monospace';
+          const k = (e.anim % 90) / 90;
+          ctx.globalAlpha = k < 0.8 ? 1 : (1 - k) * 5;
+          ART.textOutline(ctx, 'z', Math.round(e.x + e.w - 2 + k * 6 - cam), Math.round(e.y - 6 - k * 10), '#c9ecff', '#1b1214');
+          ctx.globalAlpha = 1;
+        }
         break;
       }
       case 'flyer': drawSpr(e.spr[(e.anim >> 3) % 2], e.x + e.w / 2, e.y + e.h + 2, e.dir < 0, 1, cam); break;
@@ -1372,7 +1380,7 @@
   const ENEMY_ICONS = {
     joao: () => icon('nariz1') + icon('narizinho') + icon('chefe1_a', 2),
     cupido: () => icon('coracao') + icon('flecha') + icon('cupido1'),
-    soneca: () => procIcon(38, 17, (x) => ART.drawComplaint(x, 1, 1, 'AFF!', 0)) + icon('despertador1') + icon('travesseiro'),
+    soneca: () => procIcon(40, 17, (x) => ART.drawComplaint(x, 1, 1, 'POXA', 0)) + icon('despertador1') + icon('travesseiro'),
     bocao: () => procIcon(20, 34, (x) => ART.drawTongue(x, 10, 33, 1, 0)) + icon('boca'),
     bolado: () => icon('folha') + icon('baseado1') + procIcon(26, 20, (x) => ART.drawSmoke(x, 13, 10, 0, 1)),
   };
