@@ -56,7 +56,7 @@ window.TEXTOS = {
         "O João não gosta de brunch, mas você ama! Desvie das reclamações e das enrolações dele para vocês finalmente irem tomar um brunch.",
       objetivo: "Fuja das reclamações, dos despertadores e dos travesseiros. Dá pra pular em todos eles.",
       memoria:
-        "Cafezinho, torradas, homus e coisinhas para dividir! O João reclamou no caminho, mas olha o sorriso dele aí.",
+        "Cafezinho, torradas, hummus e coisinhas para dividir! O João reclamou no caminho, mas olha o sorriso dele aí.",
       chefao: "Soneca Suprema",
       chefaoEntrada: "Só mais 5 minutinhos...",
       chefaoDerrota: "TRIIIM! Tá bom, pode ir pro brunch!",
